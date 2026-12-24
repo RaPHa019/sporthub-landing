@@ -1,0 +1,21 @@
+@font-face{font-family:"Archivo Expanded";src:url(fonts/ArchivoExpanded-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/Archivo-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/Archivo-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#1A1411}
+a{color:inherit;text-decoration:none}a:hover{color:inherit;opacity:.85}
+.sh{container-type:inline-size;font-family:Archivo,Arial,sans-serif;font-weight:500;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.sh *{box-sizing:border-box}.sh button,.sh input{font:inherit}.sh button{cursor:pointer}
+.sh :focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #1A1411}
+.d{font-family:"Archivo Expanded",Archivo,Arial,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+.bob{animation:bob 3.2s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(2px)}to{transform:translateY(-5px)}}
+.hr{-webkit-appearance:none;appearance:none;background:linear-gradient(90deg,#F3F1EC 0 48%,#FF4A1C 70%,#3d4664 88%);height:8px;border-radius:9px}
+.hr::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:#FF4A1C;border:4px solid #fff}
+.hr::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#FF4A1C;border:4px solid #fff}
+@container (max-width:900px){.lk{display:none!important}.mo{display:block!important}.up{margin-top:0!important}}
+@media (prefers-reduced-motion:reduce){.bob{animation:none}}
+.sh .w{font-family:"Archivo Expanded",Archivo,Arial,sans-serif;line-height:1.02}.lk{white-space:nowrap}
+.w{color:#857C73!important}.w[aria-pressed=true]{color:#1A1411!important}.w img{display:none}.w[aria-pressed=true] img{display:block}
+#tarde,#noite{pointer-events:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
