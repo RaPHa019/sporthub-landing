@@ -93,6 +93,8 @@ $("lista").addEventListener("submit", async (e) => {
     });
     if (!r.ok) throw new Error(String(r.status));
     form.reset();
+    // Só conta que alguém entrou; o e-mail não vai para o painel. Sem o painel (bloqueado ou fora do ar), nada muda.
+    globalThis.umami?.track("Entrou na lista");
     aviso.textContent = "Pronto. A gente avisa no lançamento.";
   } catch {
     aviso.textContent = "Não deu certo. Tente de novo.";
