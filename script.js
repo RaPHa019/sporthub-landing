@@ -3,6 +3,41 @@
 const LISTA_URL = "https://sporthub-api.srv1479955.hstgr.cloud/rest/v1/rpc/join_launch_list";
 const LISTA_CHAVE = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzk3OTE0MjM3LCJleHAiOjE5NTU1OTQyMzd9.rXQu2y4nTvNKIvekTp2mmbE1w67SdqFj5E0hOs_jrlo";
 
+// Visitas, origem, cadastros e erros, no PostHog (nuvem na Europa). A chave é a pública do projeto (phc_...).
+// Chave vazia = nada é medido.
+const POSTHOG_CHAVE = "";
+
+if (POSTHOG_CHAVE) {
+  const medidor = document.createElement("script");
+  medidor.src = "https://eu-assets.i.posthog.com/static/array.js";
+  medidor.async = true;
+  medidor.crossOrigin = "anonymous";
+  medidor.onload = () =>
+    globalThis.posthog.init(POSTHOG_CHAVE, {
+      api_host: "https://eu.i.posthog.com",
+      defaults: "2026-08-30",
+      // Nada fica guardado no navegador, e ninguém ganha perfil.
+      persistence: "memory",
+      person_profiles: "never",
+      capture_exceptions: true,
+      // Só o necessário: sem gravar tela, cliques, mapas de calor nem pesquisas.
+      autocapture: false,
+      rageclick: false,
+      capture_heatmaps: false,
+      capture_dead_clicks: false,
+      disable_session_recording: true,
+      disable_surveys: true,
+      disable_product_tours: true,
+      disable_conversations: true,
+      advanced_disable_flags: true,
+      before_send: (evento) => {
+        if (evento) Object.assign(evento.properties, { projeto: "sporthub", ambiente: "site" });
+        return evento;
+      },
+    });
+  document.head.append(medidor);
+}
+
 const ESPORTES = [{"nome": "Basquete", "img": "basketball"}, {"nome": "Futebol", "img": "soccer"}, {"nome": "Vôlei", "img": "volleyball"}, {"nome": "Futsal", "img": "futsal"}, {"nome": "Tênis", "img": "tennis"}, {"nome": "Vôlei de praia", "img": "beach-volleyball"}, {"nome": "Padel", "img": "padel"}, {"nome": "Handebol", "img": "handball"}];
 const QUADRAS = [{"esporte": 1, "gente": 0, "info": "Jogo hoje, 20h"}, {"esporte": 0, "gente": 3, "info": "Jogo hoje, 21h"}, {"esporte": 3, "gente": 0, "info": "Jogo amanhã, 9h30"}, {"esporte": 2, "gente": 6, "info": "Racha hoje, 18h"}, {"esporte": 4, "gente": 2, "info": "Aberta agora"}, {"esporte": 5, "gente": 0, "info": "Jogo sábado, 10h"}, {"esporte": 6, "gente": 4, "info": "Jogo hoje, 21h"}, {"esporte": 7, "gente": 0, "info": "Jogo domingo, 16h"}];
 
@@ -93,8 +128,8 @@ $("lista").addEventListener("submit", async (e) => {
     });
     if (!r.ok) throw new Error(String(r.status));
     form.reset();
-    // Só conta que alguém entrou; o e-mail não vai para o painel. Sem o painel (bloqueado ou fora do ar), nada muda.
-    globalThis.umami?.track("Entrou na lista");
+    // Só conta que alguém entrou; o e-mail não vai junto. Sem o PostHog (bloqueado ou fora do ar), nada muda.
+    globalThis.posthog?.capture?.("Entrou na lista");
     aviso.textContent = "Pronto. A gente avisa no lançamento.";
   } catch {
     aviso.textContent = "Não deu certo. Tente de novo.";
